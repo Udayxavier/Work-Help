@@ -1,7 +1,7 @@
-<div class="arv-severity-v7" style="font:13px/1.4 'Segoe UI',Arial,sans-serif;color:#23344c;background:#fff;border:1px solid #dbe5ef;border-radius:12px;overflow:hidden;text-align:left;box-sizing:border-box">
+<div class="arv-severity-v8" style="font:13px/1.4 'Segoe UI',Arial,sans-serif;color:#23344c;background:#fff;border:1px solid #dbe5ef;border-radius:12px;overflow:hidden;text-align:left;box-sizing:border-box">
   <div style="padding:14px;background:#edf4ff;border-bottom:1px solid #dbe5ef;display:flex;align-items:center;gap:10px">
     <div style="background:#2055b8;color:#fff;border-radius:9px;padding:10px;font-weight:700;font-size:16px">SA</div>
-    <div style="flex:1;min-width:0"><div style="font-size:10px;letter-spacing:.8px;color:#526d93;font-weight:600">SOFTWARE ASSURANCE</div><div style="font-size:19px;font-weight:700;color:#183b72">SAST Severity Intelligence <span style="font-size:10px;color:#526d93">V7 TEST</span></div></div>
+    <div style="flex:1;min-width:0"><div style="font-size:10px;letter-spacing:.8px;color:#526d93;font-weight:600">SOFTWARE ASSURANCE</div><div style="font-size:19px;font-weight:700;color:#183b72">SAST Severity Intelligence <span style="font-size:10px;color:#526d93">V8</span></div></div>
     <button type="button" data-k="refresh" style="background:#fff;color:#2055b8;border:1px solid #c4d5ee;border-radius:6px;padding:7px;cursor:pointer">Refresh</button>
   </div>
   <div style="padding:12px">
@@ -15,7 +15,7 @@
     <div data-k="rows" style="min-height:30px;color:#60748d">Severity 1–5 · awaiting data</div>
     <a data-k="all" target="_blank" rel="noopener noreferrer" aria-disabled="true" style="display:block;text-align:center;background:#2055b8;color:#fff;border-radius:7px;padding:9px;font-weight:600;text-decoration:none;opacity:.55;margin-top:9px">Explore all violations &#8599;</a>
     <div data-k="status" role="status" aria-live="polite" style="font-size:11px;color:#526780;margin-top:8px;overflow-wrap:anywhere">Waiting for JavaScript. If this remains, DTP did not execute the script.</div>
-    <details open style="margin-top:7px;font-size:11px;color:#526780"><summary style="cursor:pointer">Connection details</summary><div data-k="diag" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto"></div><details open><summary>Count API response (local diagnostic)</summary><pre data-k="raw" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto;background:#f2f6fb;padding:8px;border-radius:6px">Select a filter and build.</pre></details><a href="/grs/api" target="_blank" rel="noopener noreferrer" style="color:#2055b8">DTP API documentation</a></details>
+    <details style="margin-top:7px;font-size:11px;color:#526780"><summary style="cursor:pointer">Connection details</summary><div data-k="diag" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto"></div><details><summary>Count API response (local diagnostic)</summary><pre data-k="raw" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto;background:#f2f6fb;padding:8px;border-radius:6px">Select a filter and build.</pre></details><a href="/grs/api" target="_blank" rel="noopener noreferrer" style="color:#2055b8">DTP API documentation</a></details>
   </div>
 </div>
 <script>
@@ -24,7 +24,7 @@
 // Deployment adapter: confirm API version, response schemas and severity parameter
 // in your server's /grs/api before accepting counts. No credentials are embedded.
 var CFG={api:'/grs/api/v1.14',prefix:'ARVPPD',severityParam:'severity',limitParam:'limit',explorer:'/grs/dtp/explorers/violations',explorerBuildParam:'buildId',explorerSeverityParam:'severity'};
-var roots=document.querySelectorAll('.arv-severity-v7');
+var roots=document.querySelectorAll('.arv-severity-v8');
 var root=Array.from(roots).find(function(x){return !x.hasAttribute('data-initialized');});
 if(!root)return;root.setAttribute('data-initialized','true');
 var el=function(k){return root.querySelector('[data-k="'+k+'"]');};
@@ -43,24 +43,13 @@ function explorer(severity){var f=el('filter').value,b=el('build').value;if(!f)r
 function link(a,href){if(href){a.href=href;a.removeAttribute('aria-disabled');a.style.opacity='1';}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.style.opacity='.55';}}
 function draw(counts){var total=counts?counts.reduce(function(a,b){return a+b;},0):null;el('total').textContent=total===null?'—':total.toLocaleString();el('priority').textContent=counts?(counts[0]+counts[1]).toLocaleString():'—';el('strip').replaceChildren();el('rows').replaceChildren();colors.forEach(function(c,i){var n=counts?counts[i]:null;var a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;color:#23344c;background:'+tints[i]+';border-radius:6px;padding:7px 9px;margin:5px 0;text-decoration:none;border-left:4px solid '+c;var row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:8px';var label=document.createElement('span');label.textContent='Severity '+(i+1);label.style.cssText='flex:1;font-weight:600';var val=document.createElement('strong');val.textContent=n===null?'—':n.toLocaleString();val.style.cssText='font-size:15px;color:'+c+';font-variant-numeric:tabular-nums';var arrow=document.createElement('span');arrow.textContent='›';row.append(label,val,arrow);a.appendChild(row);if(counts){var track=document.createElement('div');track.style.cssText='background:#dce4ee;height:3px;border-radius:4px;margin-top:4px';var bar=document.createElement('div');bar.style.cssText='height:3px;border-radius:4px;background:'+c+';width:'+(total?100*n/total:0)+'%';track.appendChild(bar);a.appendChild(track);if(n>0){var seg=document.createElement('span');seg.style.cssText='background:'+c+';flex:'+n;el('strip').appendChild(seg);}}link(a,el('build').value?explorer(i+1):'');a.title='Open explorer; verify the build and severity in the search panel';el('rows').appendChild(a);});link(el('all'),explorer());}
 // Count-only endpoint. Never use the length of a paginated result or an arbitrary number.
-function readCount(data){
-  function valid(v){return Number.isSafeInteger(v)&&v>=0;}
-  if(valid(data))return {n:data,path:'body'};
-  if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Unrecognized count response shape. Inspect Count API response below.');
-  if(data.hasData===false)throw Error('DTP indicates no analysis data for this build.');
-  var candidates=[];
-  function add(path,value){if(valid(value))candidates.push({n:value,path:path});}
-  add('failedCount',data.failedCount);
-  add('overallCounts.failed',data.overallCounts&&data.overallCounts.failed);
-  add('overallCounts.failedCount',data.overallCounts&&data.overallCounts.failedCount);
-  add('statusCount.failed',data.statusCount&&data.statusCount.failed);
-  add('statusCounts.failed',data.statusCounts&&data.statusCounts.failed);
-  add('count',data.count);add('total',data.total);add('totalCount',data.totalCount);
-  // groupBy.count appears in the Swagger example; only consider it when no explicit overall count is present.
-  if(!candidates.length&&data.groupBy&&typeof data.groupBy==='object')add('groupBy.count (candidate)',data.groupBy.count);
-  if(!candidates.length)throw Error('Unrecognized count fields. Inspect Count API response below.');
-  if(candidates.some(function(x){return x.n!==candidates[0].n;}))throw Error('Conflicting count fields. Inspect Count API response below.');
-  return candidates[0];
+function readCount(data,buildId){
+  if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Unexpected count response shape.');
+  if(!data.build||String(data.build.id)!==String(buildId))throw Error('Count response build does not match selected build.');
+  if(data.hasData===false)throw Error('DTP reports no analysis data for this build.');
+  if(data.hasData!==true)throw Error('Missing analysis availability flag (hasData).');
+  if(!Number.isSafeInteger(data.failed)||data.failed<0)throw Error('Missing or invalid failed count. Inspect Count API response.');
+  return data.failed;
 }
 function showRaw(label,data){raw.push(label+'\n'+JSON.stringify(data,null,2));el('raw').textContent=raw.join('\n\n');}
 async function countRequest(params,label,t){
@@ -76,26 +65,25 @@ async function counts(){
   var t=begin();draw(null);raw=[];el('raw').textContent='Awaiting count response…';
   var f=el('filter').value,b=el('build').value;
   if(!f||!b){status('Select a CSCI filter and build.');return;}
-  status('Testing DTP v1.14 count endpoint…');
+  status('Retrieving DTP v1.14 counts…');
   try{
     var base={filterId:f,buildId:b,statuses:'failed'};
     var totalData=await countRequest(base,'All severities',t);
-    // Save the grouped response for schema verification; no assumptions about nested group entries.
-    try{await countRequest(Object.assign({},base,{groupBy:'severity'}),'Grouped by severity',t);}catch(e){if(!current(t))return;log('Grouped diagnostic: '+e.message);}
     if(!current(t))return;
-    var all=readCount(totalData);log('Total count field: '+all.path);
+    var all=readCount(totalData,b);log('Total count field: failed');
+    // Use the same verified count endpoint for each documented severity filter.
+    // No assumptions about the unverified groupBy response format.
     var nums=[];
     for(var i=1;i<=5;i++){
       if(!current(t))return;
       status('Retrieving severity '+i+' of 5…');
-      var result=readCount(await countRequest(Object.assign({},base,{severity:String(i)}),'Severity '+i,t));
-      log('Severity '+i+' count field: '+result.path);nums.push(result.n);
+      var result=readCount(await countRequest(Object.assign({},base,{severity:String(i)}),'Severity '+i,t),b);
+      nums.push(result);
     }
     if(!current(t))return;
-    if(nums.reduce(function(a,b){return a+b;},0)!==all.n)throw Error('Severity sum does not match total. Inspect count responses.');
-    if(all.n===0){status('API reports zero. Verify SAST data exists for this build in native DTP. Counts withheld until verified.');return;}
-    draw(nums);status('Count API returned reconciled values. TEST: compare against native DTP for the same filter and build.');
-  }catch(e){if(current(t)){draw(null);status('Count test: '+e.message);}}
+    if(nums.reduce(function(a,b){return a+b;},0)!==all)throw Error('Severity sum does not match DTP total ('+all+'). Inspect count responses.');
+    draw(nums);status('Counts reconciled · failed violations only. Compare with native DTP for this filter and build.');
+  }catch(e){if(current(t)){draw(null);status('Counts unavailable: '+e.message);}}
 }
 async function builds(preferred){var t=begin();raw=[];el('raw').textContent='Select a build.';options('build',[],'Loading builds…');draw(null);var f=el('filter').value;if(!f){options('build',[],'Select filter');status('Select a CSCI filter.');return;}status('Loading builds…');try{var data=await get('/builds',{filterId:f},t);if(!current(t))return;var seen=new Set();var rows=list(data,'builds').map(function(x){var id=typeof x==='string'?x:(x.buildId!=null?x.buildId:x.id);var d=typeof x==='object'?(x.date||x.timestamp||x.created):null;return {id:id,name:String(id),date:typeof d==='string'?Date.parse(d):NaN};}).filter(function(x){if(x.id==null||seen.has(String(x.id)))return false;seen.add(String(x.id));return true;});var dated=rows.length>0&&rows.every(function(x){return Number.isFinite(x.date);});if(dated)rows.sort(function(a,b){return b.date-a.date;});options('build',rows,'Select build');if(preferred&&rows.some(function(x){return String(x.id)===preferred;}))el('build').value=preferred;else if(dated||rows.length===1)el('build').value=String(rows[0].id);if(el('build').value)counts();else status(rows.length?'Select a build.':'No builds returned for this filter.');}catch(e){if(current(t)){options('build',[],'Unavailable');status('Builds unavailable: '+e.message);}}}
 async function init(){var prior=el('filter').value,oldBuild=el('build').value,t=begin();logs=[];raw=[];el('raw').textContent='Select a filter and build.';el('diag').textContent='';options('filter',[],'Loading filters…');options('build',[],'Select filter');draw(null);status('JavaScript running. Connecting to DTP…');try{var data=await get('/filters',{},t);if(!current(t))return;var rows=list(data,'filters').filter(function(x){return x&&x.id!=null&&typeof x.name==='string'&&(!CFG.prefix||x.name.toUpperCase().startsWith(CFG.prefix.toUpperCase())||(x.project&&typeof x.project.name==='string'&&x.project.name.toUpperCase().startsWith(CFG.prefix.toUpperCase())));}).map(function(x){return {id:x.id,name:x.name};}).sort(function(a,b){return a.name.localeCompare(b.name);});options('filter',rows,'Select CSCI / filter');if(!rows.length)throw Error('No matching filters. Check permissions, response schema, or CFG.prefix.');var target=prior;try{target=target||new URLSearchParams(window.location.search).get('filterId');}catch(e){}if(target&&rows.some(function(x){return String(x.id)===target;})){el('filter').value=target;builds(prior===target?oldBuild:'');}else status('Connected. Select a CSCI filter.');}catch(e){if(current(t))status('Connection failed: '+e.message);}}
