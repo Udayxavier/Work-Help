@@ -1,41 +1,44 @@
 <style>
-.ci-portfolio{font:12px/1.35 'Segoe UI',Arial,sans-serif;color:#23344c;background:#fff;padding:8px;box-sizing:border-box;text-align:left;--s1:#c62828;--s2:#ef9a9a;--good:#1f8b4c;--muted:#93a1b1;--ink:#23344c}
+.ci-portfolio{font:12px/1.35 'Segoe UI',Arial,sans-serif;color:#23344c;background:#fff;padding:8px;box-sizing:border-box;text-align:left;--s1:#b91c36;--s2:#f08a94;--good:#18734b;--plot:190px}
 .ci-portfolio *{box-sizing:border-box}
-.ci-portfolio .ci-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.ci-portfolio .ci-legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:600}
-.ci-portfolio .ci-key{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-.ci-portfolio button{font:inherit;border:1px solid #cbd8e8;color:#234c8b;background:#f8faff;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:600}
-.ci-portfolio button:hover{background:#eaf1ff}.ci-portfolio button:focus-visible{outline:2px solid #245ab5;outline-offset:2px}
-.ci-portfolio .ci-status{font-size:11px;color:#66758a;margin:0 0 8px}
-.ci-portfolio .ci-chartwrap{border:1px solid #e7edf5;border-radius:10px;padding:8px;background:#fbfcff}
-.ci-portfolio .ci-plot{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:stretch}
-.ci-portfolio .ci-yaxis{position:relative;height:220px;color:#708093;font-size:10px}
-.ci-portfolio .ci-yaxis .tick{position:absolute;left:0;right:0;display:flex;align-items:center;gap:4px;transform:translateY(50%)}
-.ci-portfolio .ci-yaxis .tick span{width:30px;text-align:right;padding-right:4px}
-.ci-portfolio .ci-grid{position:relative;height:220px;overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
-.ci-portfolio .ci-gridlines{position:absolute;inset:0 0 20px 0;pointer-events:none}
-.ci-portfolio .ci-gridlines i{position:absolute;left:0;right:0;height:1px;background:#e8edf3;display:block}
-.ci-portfolio .ci-groups{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:flex-end;gap:10px;min-width:max-content;padding:0 6px 0 0}
-.ci-portfolio .ci-group{width:64px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-.ci-portfolio .ci-bars{height:200px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:6px}
-.ci-portfolio .ci-barlink{width:24px;height:100%;display:flex;align-items:flex-end;justify-content:center;text-decoration:none;position:relative;border-radius:4px 4px 0 0;outline:none}
-.ci-portfolio .ci-barlink:focus-visible .ci-bar,.ci-portfolio .ci-barlink:hover .ci-bar{box-shadow:0 0 0 1px #7f9cc9 inset,0 0 0 2px rgba(36,90,181,.15)}
-.ci-portfolio .ci-bar{width:100%;min-height:2px;border-radius:4px 4px 0 0;display:block;position:relative}
-.ci-portfolio .ci-bar.zero{background:#dff3e6!important;border:1px solid #9ed2b0;min-height:10px}
-.ci-portfolio .ci-bar.na{background:repeating-linear-gradient(-45deg,#f0f3f7,#f0f3f7 4px,#e5eaf0 4px,#e5eaf0 8px);border:1px solid #d8e0e8;min-height:18px}
-.ci-portfolio .ci-count{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;color:#33455d;white-space:nowrap;background:rgba(255,255,255,.9);padding:0 2px;border-radius:3px}
+.ci-portfolio .ci-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.ci-portfolio .ci-legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:600;font-size:11px}
+.ci-portfolio .ci-key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.ci-portfolio button{font:inherit;border:1px solid #cbd8e8;color:#234c8b;background:#f8faff;border-radius:5px;padding:6px 10px;cursor:pointer;font-weight:600}
+.ci-portfolio button:hover{background:#eaf1ff}
+.ci-portfolio .ci-status{font-size:11px;color:#66758a;margin:0 0 5px}
+.ci-portfolio .ci-chartwrap{overflow-x:auto;padding:5px 0 0;}
+.ci-portfolio .ci-plot{display:grid;grid-template-columns:43px minmax(0,1fr);gap:5px;min-width:510px;padding-top:18px}
+.ci-portfolio .ci-yaxis{position:relative;height:var(--plot);font-size:10px;color:#627186}
+.ci-portfolio .tick{position:absolute;right:0;transform:translateY(50%);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ci-portfolio .ci-grid{position:relative;min-width:0}
+.ci-portfolio .ci-gridlines{position:absolute;inset:0 0 auto;height:var(--plot);pointer-events:none;border-left:1px solid #d6dfe8}
+.ci-portfolio .ci-gridlines i{position:absolute;left:0;right:0;height:1px;background:#e5eaf0;display:block}
+.ci-portfolio .ci-gridlines i:first-child{background:#aab6c5}
+.ci-portfolio .ci-groups{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
+.ci-portfolio .ci-group{min-width:0;text-align:center}
+.ci-portfolio .ci-bars{height:var(--plot);display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:0 3px}
+.ci-portfolio .ci-barlink{width:40%;max-width:30px;height:100%;display:flex;align-items:flex-end;justify-content:center;text-decoration:none;position:relative;min-width:0}
+.ci-portfolio .ci-barlink[href]{cursor:pointer}.ci-portfolio .ci-barlink[href]:hover .ci-bar{filter:brightness(.85)}
+.ci-portfolio a:focus-visible,.ci-portfolio button:focus-visible{outline:2px solid #245ab5;outline-offset:2px}
+.ci-portfolio .ci-bar{width:100%;border-radius:3px 3px 0 0;display:block;position:relative}
+.ci-portfolio .ci-bar.zero{background:transparent!important;border-bottom:3px solid #a8b3c0}
+.ci-portfolio .ci-bar.zero.good{border-color:var(--good)}
+.ci-portfolio .ci-count{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:9px;font-weight:600;color:#33455d;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ci-portfolio .ci-count.good{color:var(--good)}
-.ci-portfolio .ci-label{width:100%;text-align:center;margin-top:6px;font-weight:700;line-height:1.1;color:#2f4055;word-break:break-word}
-.ci-portfolio .ci-safe{font-size:10px;color:var(--good);font-weight:600;margin-top:2px;line-height:1}
-.ci-portfolio .ci-foot{font-size:10px;color:#6b788a;margin-top:8px}
-.ci-portfolio details{font-size:11px;color:#66758a;margin-top:6px}.ci-portfolio pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:140px;overflow:auto}
+.ci-portfolio .ci-label{min-height:27px;text-align:center;margin-top:7px;font-weight:600;font-size:10px;line-height:1.15;color:#2f4055;overflow-wrap:anywhere}
+.ci-portfolio .ci-state{display:block;font-size:9px;line-height:1.2;color:#718096;min-height:12px;margin-top:2px}
+.ci-portfolio .ci-state.good{color:var(--good);font-weight:600}
+.ci-portfolio .ci-missing{height:var(--plot);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;color:#8794a3;font-size:10px}
+.ci-portfolio .ci-foot{font-size:10px;color:#6b788a;margin-top:6px}
+.ci-portfolio details{font-size:10px;color:#66758a;margin-top:5px}.ci-portfolio pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:140px;overflow:auto}
 </style>
 <div class="ci-portfolio">
   <div class="ci-toolbar">
     <div class="ci-legend">
-      <span><i class="ci-key" style="background:#c62828"></i>Severity 1</span>
-      <span><i class="ci-key" style="background:#ef9a9a"></i>Severity 2</span>
-      <span><i class="ci-key" style="background:#dff3e6;border:1px solid #9ed2b0"></i>Safe (0 Sev 1)</span>
+      <span><i class="ci-key" style="background:#b91c36"></i>Severity 1</span>
+      <span><i class="ci-key" style="background:#f08a94"></i>Severity 2</span>
+      <span><i class="ci-key" style="background:#18734b"></i>0 Severity 1</span>
     </div>
     <button type="button" data-ci="refresh">Refresh</button>
   </div>
@@ -49,7 +52,7 @@
       </div>
     </div>
   </div>
-  <div class="ci-foot">Portfolio-wide latest-build view. Click any red bar to open Violations Explorer. Projects with no latest SAST data stay neutral as N/A.</div>
+  <div class="ci-foot">Click a bar or count to explore. N/A = no confirmed data. Green = zero reported Severity 1.</div>
   <details><summary>Connection details</summary><pre data-ci="diag"></pre></details>
 </div>
 <script>
@@ -90,52 +93,41 @@ async function loadRow(r,f,t){
   }
 }
 function buildYAxis(max){
-  el('yaxis').replaceChildren();
-  [1,.75,.5,.25,0].forEach(function(frac){
-    var tick=node('div','tick');
-    tick.style.bottom=(frac*180)+'px';
-    tick.appendChild(node('span','',fmt(Math.round(max*frac))));
-    el('yaxis').appendChild(tick);
-  });
-  el('gridlines').replaceChildren();
-  [0,45,90,135,180].forEach(function(px){var i=document.createElement('i');i.style.bottom=px+'px';el('gridlines').appendChild(i);});
-}
-function barFor(r,index,max){
-  var s=index+1, count=r.counts[index], a=node('a','ci-barlink');
-  if(r.state!=='ready'){
-    a.href='javascript:void(0)';a.tabIndex=-1;a.style.cursor='default';
-    var na=node('span','ci-bar na');a.appendChild(na);na.appendChild(node('span','ci-count','N/A'));return a;
+  el('yaxis').replaceChildren();el('gridlines').replaceChildren();
+  for(var j=0;j<=4;j++){
+    var tick=node('div','tick',fmt(max*j/4));tick.style.bottom=(j*25)+'%';el('yaxis').appendChild(tick);
+    var line=node('i');line.style.bottom=(j*25)+'%';el('gridlines').appendChild(line);
   }
+}
+function niceMax(n){var raw=Math.max(1,n/4), power=Math.pow(10,Math.floor(Math.log10(raw))), step=[1,2,2.5,5,10].map(function(x){return Math.ceil(x*power);}).find(function(x){return x>=raw;});return 4*step;}
+function barFor(r,index,max){
+  // Never dereference counts until the request has completed successfully.
+  if(r.state!=='ready'||!Array.isArray(r.counts))return node('span','ci-barlink');
+  var s=index+1,count=r.counts[index],a=node('a','ci-barlink');
   a.href=explorer(r,s);a.target='_blank';a.rel='noopener noreferrer';
   a.title=r.name+' · Severity '+s+': '+fmt(count)+' · '+r.buildId+' · Open Violations Explorer';
   a.setAttribute('aria-label',a.title);
   var bar=node('span','ci-bar');
-  if(index===0&&count===0){bar.classList.add('zero');bar.style.height='10px';}
-  else bar.style.background=index===0?'#c62828':'#ef9a9a', bar.style.height=Math.max(2,Math.round((count/max)*180))+'px';
+  bar.style.background=index===0?'#b91c36':'#f08a94';
+  bar.style.height=count===0?'3px':(100*count/max)+'%';
   var countEl=node('span','ci-count',fmt(count));
-  if(index===0&&count===0)countEl.classList.add('good');
+  if(count===0){bar.classList.add('zero');if(index===0){bar.classList.add('good');countEl.classList.add('good');}}
   bar.appendChild(countEl);a.appendChild(bar);return a;
 }
 function draw(rows,loading){
-  var ready=rows.filter(function(r){return r.state==='ready';});
-  var max=Math.max(1,...ready.flatMap(function(r){return r.counts;}));
+  var ready=rows.filter(function(r){return r.state==='ready'&&Array.isArray(r.counts);});
+  var max=niceMax(Math.max(0,...ready.flatMap(function(r){return r.counts;})));
   buildYAxis(max);
   el('status').textContent=(loading?'Loading · ':'')+ready.length+'/'+rows.length+' reporting · Latest build per CSCI';
   var groups=el('groups');groups.replaceChildren();
   rows.forEach(function(r){
     var group=node('div','ci-group');
-    var bars=node('div','ci-bars');
-    if(r.state==='ready'){
-      bars.appendChild(barFor(r,0,max));
-      bars.appendChild(barFor(r,1,max));
-    } else {
-      bars.appendChild(barFor(r,0,max));
-      bars.appendChild(barFor(r,1,max));
-    }
-    group.appendChild(bars);
-    group.appendChild(node('div','ci-label',r.name));
-    if(r.state==='ready'&&r.counts[0]===0)group.appendChild(node('div','ci-safe','safe'));
-    groups.appendChild(group);
+    if(r.state==='ready'&&Array.isArray(r.counts)){
+      var bars=node('div','ci-bars');bars.append(barFor(r,0,max),barFor(r,1,max));group.appendChild(bars);
+    }else{group.appendChild(node('div','ci-missing',r.state==='pending'?'…':'N/A'));}
+    var label=node('div','ci-label',r.name);if(r.buildId)label.title=r.buildId;
+    if(r.state==='ready'&&r.counts[0]===0)label.appendChild(node('span','ci-state good','✓ No Sev 1'));
+    group.appendChild(label);groups.appendChild(group);
   });
 }
 async function refresh(){
