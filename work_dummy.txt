@@ -1,7 +1,7 @@
-<div class="arv-severity-v8" style="font:13px/1.4 'Segoe UI',Arial,sans-serif;color:#23344c;background:#fff;border:1px solid #dbe5ef;border-radius:12px;overflow:hidden;text-align:left;box-sizing:border-box">
+<div class="arv-severity-v9" style="font:13px/1.4 'Segoe UI',Arial,sans-serif;color:#23344c;background:#fff;border:1px solid #dbe5ef;border-radius:12px;overflow:hidden;text-align:left;box-sizing:border-box">
   <div style="padding:14px;background:#edf4ff;border-bottom:1px solid #dbe5ef;display:flex;align-items:center;gap:10px">
     <div style="background:#2055b8;color:#fff;border-radius:9px;padding:10px;font-weight:700;font-size:16px">SA</div>
-    <div style="flex:1;min-width:0"><div style="font-size:10px;letter-spacing:.8px;color:#526d93;font-weight:600">SOFTWARE ASSURANCE</div><div style="font-size:19px;font-weight:700;color:#183b72">SAST Severity Intelligence <span style="font-size:10px;color:#526d93">V8</span></div></div>
+    <div style="flex:1;min-width:0"><div style="font-size:10px;letter-spacing:.8px;color:#526d93;font-weight:600">SOFTWARE ASSURANCE</div><div style="font-size:19px;font-weight:700;color:#183b72">SAST Severity Intelligence <span style="font-size:10px;color:#526d93">V9</span></div></div>
     <button type="button" data-k="refresh" style="background:#fff;color:#2055b8;border:1px solid #c4d5ee;border-radius:6px;padding:7px;cursor:pointer">Refresh</button>
   </div>
   <div style="padding:12px">
@@ -24,7 +24,7 @@
 // Deployment adapter: confirm API version, response schemas and severity parameter
 // in your server's /grs/api before accepting counts. No credentials are embedded.
 var CFG={api:'/grs/api/v1.14',prefix:'ARVPPD',severityParam:'severity',limitParam:'limit',explorer:'/grs/dtp/explorers/violations',explorerBuildParam:'buildId',explorerSeverityParam:'severity'};
-var roots=document.querySelectorAll('.arv-severity-v8');
+var roots=document.querySelectorAll('.arv-severity-v9');
 var root=Array.from(roots).find(function(x){return !x.hasAttribute('data-initialized');});
 if(!root)return;root.setAttribute('data-initialized','true');
 var el=function(k){return root.querySelector('[data-k="'+k+'"]');};
@@ -61,6 +61,22 @@ async function countRequest(params,label,t){
   if(!r.ok)throw Error('Count endpoint HTTP '+r.status);
   return data;
 }
+// Observed v1.14 response: groupBy.type, groupBy.count, groupBy.groups[].severity.name,
+// groupBy.groups[].failed. Absent severities are zero only if counts reconcile.
+function readGrouped(data,buildId,expected){
+  var total=readCount(data,buildId);
+  if(total!==expected)throw Error('Grouped total differs from independent total; refresh.');
+  var g=data.groupBy;
+  if(!g||g.type!=='severity'||!Array.isArray(g.groups)||g.count!==g.groups.length)throw Error('Unexpected or incomplete severity grouping.');
+  var nums=[0,0,0,0,0],seen=new Set();
+  g.groups.forEach(function(row){
+    var name=row&&row.severity&&String(row.severity.name);
+    if(!/^[1-5]$/.test(name)||seen.has(name)||!Number.isSafeInteger(row.failed)||row.failed<0)throw Error('Invalid or duplicate severity group.');
+    seen.add(name);nums[Number(name)-1]=row.failed;
+  });
+  if(nums.reduce(function(a,b){return a+b;},0)!==expected)throw Error('Severity sum does not match independent DTP total ('+expected+').');
+  return nums;
+}
 async function counts(){
   var t=begin();draw(null);raw=[];el('raw').textContent='Awaiting count response…';
   var f=el('filter').value,b=el('build').value;
@@ -70,19 +86,11 @@ async function counts(){
     var base={filterId:f,buildId:b,statuses:'failed'};
     var totalData=await countRequest(base,'All severities',t);
     if(!current(t))return;
-    var all=readCount(totalData,b);log('Total count field: failed');
-    // Use the same verified count endpoint for each documented severity filter.
-    // No assumptions about the unverified groupBy response format.
-    var nums=[];
-    for(var i=1;i<=5;i++){
-      if(!current(t))return;
-      status('Retrieving severity '+i+' of 5…');
-      var result=readCount(await countRequest(Object.assign({},base,{severity:String(i)}),'Severity '+i,t),b);
-      nums.push(result);
-    }
+    var all=readCount(totalData,b);
+    var grouped=await countRequest(Object.assign({},base,{groupBy:'severity'}),'Grouped by severity',t);
     if(!current(t))return;
-    if(nums.reduce(function(a,b){return a+b;},0)!==all)throw Error('Severity sum does not match DTP total ('+all+'). Inspect count responses.');
-    draw(nums);status('Counts reconciled · failed violations only. Compare with native DTP for this filter and build.');
+    var nums=readGrouped(grouped,b,all);
+    draw(nums);status('Counts reconciled · failed violations only · 2 API requests.');
   }catch(e){if(current(t)){draw(null);status('Counts unavailable: '+e.message);}}
 }
 async function builds(preferred){var t=begin();raw=[];el('raw').textContent='Select a build.';options('build',[],'Loading builds…');draw(null);var f=el('filter').value;if(!f){options('build',[],'Select filter');status('Select a CSCI filter.');return;}status('Loading builds…');try{var data=await get('/builds',{filterId:f},t);if(!current(t))return;var seen=new Set();var rows=list(data,'builds').map(function(x){var id=typeof x==='string'?x:(x.buildId!=null?x.buildId:x.id);var d=typeof x==='object'?(x.date||x.timestamp||x.created):null;return {id:id,name:String(id),date:typeof d==='string'?Date.parse(d):NaN};}).filter(function(x){if(x.id==null||seen.has(String(x.id)))return false;seen.add(String(x.id));return true;});var dated=rows.length>0&&rows.every(function(x){return Number.isFinite(x.date);});if(dated)rows.sort(function(a,b){return b.date-a.date;});options('build',rows,'Select build');if(preferred&&rows.some(function(x){return String(x.id)===preferred;}))el('build').value=preferred;else if(dated||rows.length===1)el('build').value=String(rows[0].id);if(el('build').value)counts();else status(rows.length?'Select a build.':'No builds returned for this filter.');}catch(e){if(current(t)){options('build',[],'Unavailable');status('Builds unavailable: '+e.message);}}}
